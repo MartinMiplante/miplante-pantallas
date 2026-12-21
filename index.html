@@ -98,6 +98,38 @@
   #s4 .co .e img{height:130px}
   #s4 .co .m{flex:1;display:flex;align-items:center;justify-content:center;padding-left:6%}
   #s4 .co .m img{height:140px}
+
+  /* ---------- Modo pantalla individual (?pantalla=solo) ---------- */
+  body.solo #stage{width:1920px}
+  body.solo #s1 .logo{left:120px;top:70px;width:230px}
+  body.solo #s1 .agua{left:-300px;top:380px;width:1300px}
+  body.solo #s1 h1{left:120px;top:290px;width:1100px;font-size:80px}
+  body.solo #s1 p{left:122px;top:500px;width:1000px;font-size:38px}
+  body.solo #s1 .bill{left:1250px;top:70px;height:940px}
+  body.solo #s1 .conector{display:none}
+  body.solo #s1 .lupa-t{left:120px;top:660px;font-size:44px}
+  body.solo #s1 .lupa{left:120px;top:740px;width:1000px}
+  body.solo #s2 .logo{left:120px;top:60px;width:210px}
+  body.solo #s2 h2{left:390px;top:105px;font-size:84px}
+  body.solo #s2 .sub{left:122px;top:270px;width:1600px;font-size:38px}
+  body.solo #s3 .agua{left:1250px;top:560px;width:1000px}
+  body.solo #s3 h2{left:120px;top:110px;width:1700px;font-size:120px}
+  body.solo #s3 .linea{left:220px;top:452px;width:1500px}
+  body.solo #s3 .paso{width:540px}
+  body.solo #s3 .paso:nth-of-type(2){left:120px!important}
+  body.solo #s3 .paso:nth-of-type(3){left:720px!important}
+  body.solo #s3 .paso:nth-of-type(4){left:1320px!important}
+  body.solo #s3 .paso b{font-size:54px}
+  body.solo #s3 .paso span{font-size:38px;width:500px}
+  body.solo #s4 .agua{left:1000px;top:-80px;width:1100px}
+  body.solo #s4 .big{font-size:180px}
+  body.solo #s4 .l{left:120px;right:auto;top:150px;text-align:left}
+  body.solo #s4 .r{left:120px;top:340px}
+  body.solo #s4 .barra{left:126px;top:550px;width:900px}
+  body.solo #s4 .cta.l2{left:120px;right:auto;top:610px;text-align:left;width:1600px;font-size:50px}
+  body.solo #s4 .cta.r2{left:120px;top:680px;width:1600px;font-size:46px}
+  body.solo #s4 .co{left:120px;top:830px;width:1150px;height:170px}
+  body.solo #s4 .web{left:auto;right:120px;bottom:110px}
   @media (prefers-reduced-motion: reduce){ .a{animation-duration:1ms!important} #s2 .pista{animation:none!important} }
 </style>
 </head>
@@ -180,7 +212,11 @@
   const stage=document.getElementById('stage');
   function fit(){
     const w=innerWidth,h=innerHeight;
-    if(pantalla==='1'||pantalla==='2'){
+    if(pantalla==='solo'){
+      document.body.classList.add('solo');
+      const s=Math.min(w/1920,h/1080);
+      stage.style.transform=`translate(${(w-1920*s)/2}px,${(h-1080*s)/2}px) scale(${s})`;
+    } else if(pantalla==='1'||pantalla==='2'){
       const s=Math.min(w/1920,h/1080), ox=(w-1920*s)/2, oy=(h-1080*s)/2;
       stage.style.transform=`translate(${ox+(pantalla==='2'?-1920*s:0)}px,${oy}px) scale(${s})`;
     } else {
